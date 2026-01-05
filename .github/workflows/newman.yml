@@ -1,0 +1,20 @@
+name: Newman-API-test
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  newman-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Newman
+        run: nmp install -g newman
+
+      - name: Run postman collection
+        run: |
+          newman run "Reqres-Lab1.postman_collection.json" -e "QA.postman_environment.json" -r cli, html --reporter-html-export "newman-report.html"
